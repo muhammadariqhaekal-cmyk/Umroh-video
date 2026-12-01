@@ -5,14 +5,21 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts UmrohItinerary out/umroh-itinerary.mp4 --codec=h264 --crf=16",
-    "still": "remotion still src/index.ts UmrohItinerary out/cek.png --frame=300"
+    "still": "remotion still src/index.ts UmrohItinerary out/cek.png --frame=300",
+    "render:jalan-sunyi": "remotion render src/index.ts JalanSunyi out/jalan-sunyi-menuju-baitullah.mp4 --codec=h264 --crf=18",
+    "render:fakta-sejarah": "remotion render src/index.ts FaktaSejarah out/fakta-sejarah-haji-nusantara.mp4 --codec=h264 --crf=18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.200",
     "@remotion/google-fonts": "^4.0.200",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.200"
+    "remotion": "^4.0.200",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",
