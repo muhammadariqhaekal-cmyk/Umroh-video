@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile} from 'remotion';
 import {GeoMap, Marker, RouteDraw} from '../geo/GeoMap';
-import {Atmos, BigStat, Captions, Chip, ChipRow, Emphasis, HUD, Header, Phrase, Stamp, useT} from '../geo/Overlays';
+import {Atmos, BigStat, Captions, Chip, ChipRow, Emphasis, HUD, Header, IGHandle, Phrase, Stamp, useT} from '../geo/Overlays';
 import {F, PARCHMENT} from '../geo/theme';
 import {LineIcon} from '../geo/LineIcon';
 import {ARC_BANTEN, ARC_MINANG, HOME_ROUTE, PL, RETURN_ROUTE, SEA_ROUTE} from '../geo/places';
@@ -323,6 +323,7 @@ export const FaktaSejarah: React.FC = () => {
 
       <BigStat theme={T} top={560} a={endA * (1 - fadeOut)} kicker="Fakta Sejarah" value="Perjalanan Haji" label="Nusantara" color={T.ink} size={96} />
 
+      <IGHandle theme={T} handle="@muhammadariqhaekal" />
       <Captions theme={T} phrases={FS_PHRASES} bottom={290} />
       <AbsoluteFill style={{background: '#1a120a', opacity: fadeOut}} />
       <Audio src={staticFile('audio/fakta_sejarah.mp3')} />

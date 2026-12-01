@@ -1,15 +1,21 @@
-import {loadFont as loadCinzel} from '@remotion/google-fonts/Cinzel';
-import {loadFont as loadCormorant} from '@remotion/google-fonts/CormorantGaramond';
-import {loadFont as loadMontserrat} from '@remotion/google-fonts/Montserrat';
-import {loadFont as loadPlex} from '@remotion/google-fonts/IBMPlexMono';
-import {loadFont as loadAmiri} from '@remotion/google-fonts/Amiri';
+import {continueRender, delayRender, staticFile} from 'remotion';
+import FONTS from './fonts.json';
 
-loadCinzel('normal', {weights: ['500', '700']});
-loadCormorant('italic', {weights: ['500', '600']});
-loadCormorant('normal', {weights: ['500', '600']});
-loadMontserrat('normal', {weights: ['400', '500', '600', '700']});
-loadPlex('normal', {weights: ['400', '500']});
-loadAmiri('normal', {weights: ['400', '700']});
+// Font disimpan lokal di public/fonts/geo supaya render tidak bergantung pada internet.
+if (typeof document !== 'undefined') {
+  const handle = delayRender('Memuat font lokal');
+  Promise.all(
+    (FONTS as string[][]).map(([family, style, weight, file, range]) =>
+      new FontFace(family, `url(${staticFile('fonts/geo/' + file)}) format('woff2')`, {style, weight, unicodeRange: range})
+        .load()
+        .then((f) => {
+          document.fonts.add(f);
+        }),
+    ),
+  )
+    .catch((e) => console.error(e))
+    .finally(() => continueRender(handle));
+}
 
 export const F = {
   title: '"Cinzel", Georgia, serif',

@@ -16,8 +16,13 @@ import {DayScene, IntroScene, OutroScene} from './Scenes';
 import {layoutScenes} from './data';
 
 // Cadangan kalau file Galline belum ditaruh di public/fonts
-loadPlayfair();
-loadMontserrat('normal', {weights: ['400', '500', '600']});
+let googleFontsLoaded = false;
+const loadGoogleFonts = () => {
+  if (googleFontsLoaded) return;
+  googleFontsLoaded = true;
+  loadPlayfair();
+  loadMontserrat('normal', {weights: ['400', '500', '600']});
+};
 
 /** Memuat font Galline dari public/fonts/Galline.otf (atau .ttf). Kalau tidak ada, pakai Playfair Display. */
 const useGalline = () => {
@@ -36,6 +41,7 @@ const useGalline = () => {
 };
 
 export const UmrohVideo: React.FC = () => {
+  loadGoogleFonts();
   useGalline();
   const frame = useCurrentFrame();
   const laid = useMemo(() => layoutScenes(), []);

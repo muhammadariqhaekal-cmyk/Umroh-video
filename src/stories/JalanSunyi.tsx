@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile} from 'remotion';
 import {GeoMap, Marker} from '../geo/GeoMap';
-import {Atmos, BigStat, Captions, Chip, ChipRow, Emphasis, HUD, Header, Phrase, Stamp, useT} from '../geo/Overlays';
+import {Atmos, BigStat, Captions, Chip, ChipRow, Emphasis, HUD, Header, IGHandle, Phrase, Stamp, useT} from '../geo/Overlays';
 import {F, NIGHT} from '../geo/theme';
 import {LineIcon} from '../geo/LineIcon';
 import {FLIGHT, PL, SEA_ROUTE} from '../geo/places';
@@ -121,10 +121,7 @@ export const JalanSunyi: React.FC = () => {
   const ship = routePoint(SEA_ROUTE, shipProgress(t));
   const follow = win(t, 16.2, 27.4, 2.2, 1.6);
   cam = {lon: lerp(cam.lon, ship[0] - 3, follow), lat: lerp(cam.lat, ship[1] + 1, follow), span: cam.span};
-  // guncangan badai
   const storm = win(t, 15.6, 27.0, 1.2, 1.5);
-  const shake = storm * cam.span * 0.004;
-  cam = {...cam, lon: cam.lon + Math.sin(frame * 0.9) * shake, lat: cam.lat + Math.cos(frame * 1.3) * shake};
 
   const flightP = ramp(t, 50.4, 55.6);
 
@@ -233,7 +230,7 @@ export const JalanSunyi: React.FC = () => {
 
       {/* Judul pembuka */}
       <div style={{position: 'absolute', top: 470, left: 0, right: 0, textAlign: 'center', opacity: win(t, 0.3, 4.6, 0.9, 0.7)}}>
-        <div style={{fontFamily: F.title, fontWeight: 700, fontSize: 108, lineHeight: 1.0, color: T.ink, letterSpacing: 10 + (1 - ramp(t, 0.3, 2.5)) * 22, textShadow: '0 10px 50px rgba(0,0,0,0.9)'}}>
+        <div style={{fontFamily: F.title, fontWeight: 700, fontSize: 96, lineHeight: 1.0, whiteSpace: 'nowrap', color: T.ink, letterSpacing: 8 + (1 - ramp(t, 0.3, 2.5)) * 14, textShadow: '0 10px 50px rgba(0,0,0,0.9)'}}>
           JALAN SUNYI
         </div>
         <div style={{fontFamily: F.serif, fontStyle: 'italic', fontWeight: 600, fontSize: 64, color: T.accent, marginTop: 6}}>menuju Baitullah</div>
@@ -298,6 +295,7 @@ export const JalanSunyi: React.FC = () => {
 
       <BigStat theme={T} top={560} a={endA * (1 - fadeBlack)} value="JALAN SUNYI" label="menuju Baitullah" kicker="Kisah Haji Nusantara" color={T.ink} size={110} />
 
+      <IGHandle theme={T} handle="@muhammadariqhaekal" />
       <Captions theme={T} phrases={JS_PHRASES} bottom={290} />
 
       <AbsoluteFill style={{background: '#000', opacity: fadeBlack}} />

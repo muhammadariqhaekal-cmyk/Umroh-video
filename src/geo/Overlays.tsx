@@ -27,7 +27,7 @@ export const Atmos: React.FC<{theme: Theme; tint?: string; tintOpacity?: number}
       <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 70% at 50% 46%, transparent 45%, ${theme.vignette} 100%)`}} />
       <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, opacity: theme.grainOpacity, mixBlendMode: theme.grainBlend}}>
         <filter id="grainF">
-          <feTurbulence type="fractalNoise" baseFrequency={night ? 0.9 : 0.6} numOctaves={2} seed={frame % 7} stitchTiles="stitch" />
+          <feTurbulence type="fractalNoise" baseFrequency={night ? 0.9 : 0.6} numOctaves={2} seed={Math.floor(frame / 4) % 7} stitchTiles="stitch" />
           <feColorMatrix type="saturate" values="0" />
         </filter>
         <rect width="100%" height="100%" filter="url(#grainF)" />
@@ -325,3 +325,17 @@ export const Stamp: React.FC<{text: string; sub?: string; color: string; a: numb
 
 /** Hitung naik angka (mis. jarak km). */
 export const countUp = (t: number, a: number, b: number, to: number) => Math.round(to * ramp(t, a, b));
+
+/** Handle Instagram kecil di bawah. */
+export const IGHandle: React.FC<{theme: Theme; handle: string; a?: number}> = ({theme, handle, a = 1}) => (
+  <div style={{position: 'absolute', bottom: 200, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: 0.8 * a}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 10, fontFamily: F.body, fontWeight: 600, fontSize: 26, letterSpacing: 1.5, color: theme.inkSoft}}>
+      <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke={theme.inkSoft} strokeWidth={2}>
+        <rect x={3} y={3} width={18} height={18} rx={5} />
+        <circle cx={12} cy={12} r={4} />
+        <circle cx={17.3} cy={6.7} r={0.6} fill={theme.inkSoft} />
+      </svg>
+      {handle}
+    </div>
+  </div>
+);
