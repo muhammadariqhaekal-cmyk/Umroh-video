@@ -22,8 +22,8 @@ export const Man: React.FC<Base & {shirt?: string; ihram?: boolean}> = ({
       <ellipse cx="100" cy="392" rx="70" ry="8" fill="rgba(0,0,0,0.08)" />
       <g transform={`translate(0 ${breathe * 0.3})`}>
         {/* kaki */}
-        <rect x="74" y="330" width="22" height="58" rx="8" fill={C.emeraldDark} />
-        <rect x="104" y="330" width="22" height="58" rx="8" fill={C.emeraldDark} />
+        <rect x="74" y="330" width="22" height="58" rx="8" fill={ihram ? C.skin : C.emeraldDark} />
+        <rect x="104" y="330" width="22" height="58" rx="8" fill={ihram ? C.skin : C.emeraldDark} />
         <ellipse cx="84" cy="388" rx="16" ry="7" fill={C.ink} />
         <ellipse cx="116" cy="388" rx="16" ry="7" fill={C.ink} />
         {/* badan */}
@@ -42,9 +42,15 @@ export const Man: React.FC<Base & {shirt?: string; ihram?: boolean}> = ({
         <rect x="90" y="104" width="20" height="26" fill={C.skin2} />
         <circle cx="100" cy="74" r="38" fill={C.skin} />
         <path d="M66 82 Q100 140 134 82 Q130 108 100 116 Q70 108 66 82 Z" fill={C.ink} opacity={0.85} />
-        {/* peci */}
-        <path d="M64 58 Q64 30 100 30 Q136 30 136 58 Z" fill={ihram ? C.white : C.ink} />
-        {ihram ? null : <rect x="64" y="52" width="72" height="8" rx="3" fill={C.gold} />}
+        {/* peci (pria berihram tidak menutup kepala, jadi tampil rambut) */}
+        {ihram ? (
+          <path d="M64 66 Q62 34 100 34 Q138 34 136 66 Q120 50 100 50 Q80 50 64 66 Z" fill={C.ink} />
+        ) : (
+          <>
+            <path d="M64 58 Q64 30 100 30 Q136 30 136 58 Z" fill={C.ink} />
+            <rect x="64" y="52" width="72" height="8" rx="3" fill={C.gold} />
+          </>
+        )}
       </g>
     </svg>
   );
