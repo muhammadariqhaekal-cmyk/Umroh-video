@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts UmrohItinerary out/umroh-itinerary.mp4 --codec=h264 --crf=16",
-    "still": "remotion still src/index.ts UmrohItinerary out/cek.png --frame=300"
+    "still": "remotion still src/index.ts UmrohItinerary out/cek.png --frame=300",
+    "dev:berapa": "remotion studio src/berapa/index.ts",
+    "render:berapa": "remotion render src/berapa/index.ts UmrohBerapa out/umroh-mandiri-berapa.mp4 --codec=h264 --crf=16"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.200",
