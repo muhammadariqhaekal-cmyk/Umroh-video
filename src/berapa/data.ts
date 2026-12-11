@@ -1,7 +1,7 @@
 /**
  * ===== TABEL SINKRONISASI "UMROH MANDIRI BERAPA?" =====
  * `start` = detik ke-berapa voice over adegan itu mulai.
- * Angka di bawah masih perkiraan dari naskah (belum ada rekaman VO).
+ * Sudah disinkronkan dengan VO suara Haekal (ElevenLabs, 54 detik).
  * Setelah VO dari ElevenLabs ditaruh di public/audio/berapa-vo.mp3,
  * cocokkan angka `start` dengan jeda di suara, lalu render ulang.
  */
@@ -10,16 +10,16 @@ export const VO_FILE = 'audio/berapa-vo.mp3';
 
 export const SCENE_STARTS = {
   hook: 0,
-  noPackage: 3.6,
-  ticket: 9.0,
-  hotel: 14.4,
-  season: 21.4,
-  others: 27.6,
-  helper: 33.6,
-  cta: 41.0,
+  noPackage: 4.5,
+  ticket: 11.4,
+  hotel: 16.6,
+  season: 24.0,
+  others: 31.3,
+  helper: 37.9,
+  cta: 47.2,
 } as const;
 
-export const END_SECONDS = 48.0; // akhir video (beri jeda ±2 detik setelah VO selesai)
+export const END_SECONDS = 56.5; // akhir video (beri jeda ±2 detik setelah VO selesai)
 export const TOTAL_FRAMES = Math.ceil(END_SECONDS * FPS);
 
 export type SceneId = keyof typeof SCENE_STARTS;

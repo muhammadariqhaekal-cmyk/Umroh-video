@@ -15,7 +15,7 @@ Edit `title`, `items`, dll. per hari di `src/data.ts`.
 
 ---
 
-# Video "Umroh Mandiri Berapa?" (animasi flat 2D, 9:16, 48 detik)
+# Video "Umroh Mandiri Berapa?" (animasi flat 2D, 9:16, 56 detik, VO suara Haekal)
 
 Kode ada di `src/berapa/`. Font memakai file lokal di `public/fonts/` (Poppins & Playfair Display, lisensi OFL).
 

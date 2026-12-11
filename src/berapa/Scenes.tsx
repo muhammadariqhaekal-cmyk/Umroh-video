@@ -219,7 +219,7 @@ export const NoPackageScene: React.FC = () => {
           </svg>
         </div>
       </div>
-      <Pop delay={62}>
+      <Pop delay={128}>
         <div
           style={{
             background: C.emerald,
@@ -278,7 +278,7 @@ export const TicketScene: React.FC = () => {
 
 export const HotelScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const walk = interpolate(frame, [40, 150], [0, 1], clamp);
+  const walk = interpolate(frame, [70, 200], [0, 1], clamp);
   return (
     <Frame gap={30}>
       <NumberBadge n={2} />
@@ -398,7 +398,7 @@ export const OthersScene: React.FC = () => (
         <Plate size={200} />
       </Card>
     </div>
-    <Pop delay={70}>
+    <Pop delay={120}>
       <div style={{background: C.emerald, color: C.white, fontFamily: HEAD, fontWeight: 700, fontSize: 46, padding: '20px 40px', borderRadius: 24}}>
         Semua <span style={{color: C.goldLight}}>sesuai budget kamu</span>
       </div>
@@ -438,7 +438,7 @@ export const HelperScene: React.FC = () => {
   return (
     <Frame gap={30}>
       <Headline parts={['Saya', {hl: 'tidak jualan'}, 'paket.']} size={80} delay={2} />
-      <Headline parts={['Saya', {hl: 'bantu kamu'}, 'menyusunnya.']} size={80} delay={16} />
+      <Headline parts={['Saya', {hl: 'bantu kamu'}, 'menyusunnya.']} size={80} delay={76} />
       <div style={{position: 'relative', width: 940, height: 430, marginTop: 6}}>
         <div style={{position: 'absolute', left: 0, bottom: 0}}>
           <Man height={400} armUp={interpolate(frame, [30, 44], [0, 55], clamp)} />
@@ -458,9 +458,9 @@ export const HelperScene: React.FC = () => {
         </div>
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: 18, alignSelf: 'center', marginTop: 8}}>
-        <Check text="Sesuai budget kamu" delay={40} />
-        <Check text="Harga riil, tanpa markup" delay={70} />
-        <Check text="Bayar langsung ke penyedia" delay={100} />
+        <Check text="Sesuai budget kamu" delay={144} />
+        <Check text="Harga riil, tanpa markup" delay={186} />
+        <Check text="Bayar langsung ke penyedia" delay={228} />
       </div>
     </Frame>
   );
@@ -497,9 +497,9 @@ export const CtaScene: React.FC = () => {
   return (
     <Frame gap={38}>
       <Headline parts={['Mulai hitung', {hl: 'budget umroh'}, 'kamu']} size={88} delay={2} />
-      <CtaCard title="Kalkulator Budget" sub="hitung sendiri komponen biayamu" delay={18} />
-      <CtaCard title="Umroh Planning Session" sub="kalau sudah serius berangkat" delay={32} dark />
-      <Pop delay={50}>
+      <CtaCard title="Kalkulator Budget" sub="hitung sendiri komponen biayamu" delay={86} />
+      <CtaCard title="Umroh Planning Session" sub="kalau sudah serius berangkat" delay={136} dark />
+      <Pop delay={174}>
         <div
           style={{
             marginTop: 20,
@@ -522,7 +522,7 @@ export const CtaScene: React.FC = () => {
           Link di bio
         </div>
       </Pop>
-      <Rise delay={60}>
+      <Rise delay={184}>
         <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: C.emeraldDark}}>@muhammadariqhaekal</div>
       </Rise>
     </Frame>
