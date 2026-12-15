@@ -11,9 +11,9 @@ import {
   useCurrentFrame,
 } from 'remotion';
 import {C, FONT_FILES} from '../berapa/theme';
-import {VO_FILE, layout} from './data';
+import {FPS, VO_END_SECONDS, VO_FILE, layout} from './data';
 import {Star8} from '../berapa/Props';
-import {CalmScene, ContextScene, CtaScene, GateScene, HookScene, HotelScene, MeetScene} from './Scenes';
+import {CalmScene, ContextScene, GateScene, HookScene, HotelScene, MeetScene} from './Scenes';
 
 const SCENES = {
   hook: HookScene,
@@ -22,7 +22,6 @@ const SCENES = {
   meet: MeetScene,
   hotel: HotelScene,
   calm: CalmScene,
-  cta: CtaScene,
 };
 
 const useLocalFonts = () => {
@@ -90,7 +89,7 @@ export const HaramVideo: React.FC = () => {
           </Sequence>
         );
       })}
-      {hasVo ? <Audio src={staticFile(VO_FILE)} /> : null}
+      {hasVo ? <Audio src={staticFile(VO_FILE)} endAt={Math.round(VO_END_SECONDS * FPS)} /> : null}
     </AbsoluteFill>
   );
 };

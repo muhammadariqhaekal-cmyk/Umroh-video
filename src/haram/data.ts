@@ -12,10 +12,11 @@ export const SCENE_STARTS = {
   meet: 22.5,
   hotel: 32.85,
   calm: 40.4,
-  cta: 44.85,
 } as const;
 
-export const END_SECONDS = 52.8;
+export const END_SECONDS = 47.6;
+/** VO dipotong sebelum ajakan DM (penutup cukup di "fokus beribadah"). */
+export const VO_END_SECONDS = 44.9;
 export const TOTAL_FRAMES = Math.ceil(END_SECONDS * FPS);
 
 export type SceneId = keyof typeof SCENE_STARTS;

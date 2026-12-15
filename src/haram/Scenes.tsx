@@ -1,5 +1,5 @@
 import React from 'react';
-import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {interpolate, useCurrentFrame} from 'remotion';
 import {C, HEAD, SERIF} from '../berapa/theme';
 import {Pop, Rise, clamp, useBob, usePop} from '../berapa/anim';
 import {Man, Woman} from '../berapa/Characters';
@@ -360,63 +360,8 @@ export const CalmScene: React.FC = () => (
       <Recap text="Titik kumpul" delay={32} />
       <Recap text="Lokasi & kartu hotel" delay={44} />
     </div>
+    <Rise delay={110}>
+      <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: C.emeraldDark, marginTop: 10}}>@muhammadariqhaekal</div>
+    </Rise>
   </Frame>
 );
-
-/* ---------- 7. CTA: ketik PINTU di DM ---------- */
-
-export const CtaScene: React.FC = () => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const typeStart = at('cta', 47.5);
-  const word = 'PINTU';
-  const typed = Math.max(0, Math.min(word.length, Math.floor((frame - typeStart) / 4)));
-  const sent = frame > typeStart + 26;
-  const sentPop = usePop(typeStart + 26);
-  const pulse = 1 + Math.max(0, Math.sin(frame / 6)) * 0.05;
-  const caret = Math.floor(frame / (fps / 3)) % 2 === 0;
-  return (
-    <Frame gap={34}>
-      <Headline parts={['Mau', {hl: 'checklist'}, 'persiapan umroh mandiri?']} size={78} delay={2} />
-      <Pop delay={at('cta', 47.2)}>
-        <div style={{width: 720, borderRadius: 50, background: C.white, border: `12px solid ${C.emeraldDark}`, padding: '26px 30px', display: 'flex', flexDirection: 'column', gap: 22}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 16, borderBottom: `3px solid ${C.sandDark}`}}>
-            <div style={{width: 60, height: 60, borderRadius: 30, background: C.emerald, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-              <Star8 size={34} color={C.goldLight} />
-            </div>
-            <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 30, color: C.ink}}>muhammadariqhaekal</div>
-          </div>
-          <div style={{height: 110, display: 'flex', alignItems: 'center', justifyContent: 'flex-end'}}>
-            {sent ? (
-              <div style={{transform: `scale(${sentPop})`, transformOrigin: 'right bottom', background: C.emerald, color: C.white, fontFamily: HEAD, fontWeight: 800, fontSize: 50, padding: '16px 36px', borderRadius: 34, borderBottomRightRadius: 8}}>
-                PINTU
-              </div>
-            ) : null}
-          </div>
-          <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-            <div style={{flex: 1, height: 74, borderRadius: 37, border: `3px solid ${C.sandDark}`, display: 'flex', alignItems: 'center', padding: '0 28px', fontFamily: HEAD, fontWeight: 700, fontSize: 36, color: C.ink}}>
-              {sent ? <span style={{opacity: 0.4}}>Kirim pesan...</span> : word.slice(0, typed)}
-              {!sent && caret ? <span style={{color: C.emerald}}>|</span> : null}
-            </div>
-            <div style={{width: 74, height: 74, borderRadius: 37, background: C.gold, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-              <svg viewBox="0 0 40 40" width={38}>
-                <path d="M6 20 L34 8 L24 34 L19 22 Z" fill={C.white} />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </Pop>
-      <Pop delay={at('cta', 48.6)}>
-        <div style={{transform: `scale(${pulse})`, background: C.gold, color: C.white, fontFamily: HEAD, fontWeight: 800, fontSize: 54, padding: '22px 56px', borderRadius: 60}}>
-          Ketik <span style={{color: C.emeraldDark}}>PINTU</span> di DM
-        </div>
-      </Pop>
-      <Rise delay={at('cta', 49.3)}>
-        <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: 40, color: C.ink, opacity: 0.85}}>nanti saya kirimkan, gratis</div>
-      </Rise>
-      <Rise delay={at('cta', 50.2)}>
-        <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: C.emeraldDark}}>@muhammadariqhaekal</div>
-      </Rise>
-    </Frame>
-  );
-};
