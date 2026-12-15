@@ -3,10 +3,10 @@ import {interpolate, useCurrentFrame} from 'remotion';
 import {C, HEAD, SERIF} from '../berapa/theme';
 import {Pop, Rise, clamp, useBob, usePop} from '../berapa/anim';
 import {Man, Woman} from '../berapa/Characters';
-import {Mosque, Star8} from '../berapa/Props';
+import {Laptop, Mosque, Star8} from '../berapa/Props';
 import {ClockTower, Gate, HotelCard, Pin, Wallet} from './Props';
 import {Frame, Headline, NumberBadge, Sub} from './ui';
-import {at} from './data';
+import {PLAN_AT, at} from './data';
 
 const Chip: React.FC<{children: React.ReactNode; bg?: string; color?: string; size?: number}> = ({
   children,
@@ -360,8 +360,48 @@ export const CalmScene: React.FC = () => (
       <Recap text="Titik kumpul" delay={32} />
       <Recap text="Lokasi & kartu hotel" delay={44} />
     </div>
-    <Rise delay={110}>
-      <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: C.emeraldDark, marginTop: 10}}>@muhammadariqhaekal</div>
-    </Rise>
   </Frame>
 );
+
+/* ---------- 7. Penutup: ajak konsultasi ---------- */
+
+export const PlanScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const pulse = 1 + Math.max(0, Math.sin(frame / 6)) * 0.05;
+  return (
+    <Frame gap={34}>
+      <Rise delay={2}>
+        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 38, color: C.gold, letterSpacing: 3, textAlign: 'center'}}>KAMU SUDAH PUNYA RENCANA UMROH?</div>
+      </Rise>
+      <Headline parts={['Yuk,', {hl: 'petakan'}, 'rencana umroh mandiri kamu']} size={84} delay={PLAN_AT.petakan} />
+      <div style={{position: 'relative', width: 900, height: 470}}>
+        <Pop delay={PLAN_AT.petakan + 6} style={{position: 'absolute', left: 250, top: 20}}>
+          <Laptop size={400} />
+        </Pop>
+        <div style={{position: 'absolute', left: 30, bottom: 0}}>
+          <Man height={420} armUp={interpolate(frame, [20, 34], [0, 50], clamp)} />
+        </div>
+        <div style={{position: 'absolute', right: 30, bottom: 0}}>
+          <Woman height={380} flip />
+        </div>
+      </div>
+      <Pop delay={PLAN_AT.konsultasi}>
+        <div style={{width: 860, padding: '30px 40px', borderRadius: 34, background: C.emerald, border: `5px solid ${C.emeraldDark}`, display: 'flex', alignItems: 'center', gap: 28}}>
+          <Star8 size={66} color={C.goldLight} />
+          <div>
+            <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 48, color: C.white, lineHeight: 1.1}}>Umroh Planning Session</div>
+            <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: 32, color: C.goldLight, marginTop: 8}}>konsultasikan rencanamu bareng saya</div>
+          </div>
+        </div>
+      </Pop>
+      <Pop delay={PLAN_AT.link}>
+        <div style={{transform: `scale(${pulse})`, background: C.gold, color: C.white, fontFamily: HEAD, fontWeight: 800, fontSize: 50, padding: '22px 50px', borderRadius: 60}}>
+          Link di bio · atau DM saya
+        </div>
+      </Pop>
+      <Rise delay={PLAN_AT.link + 12}>
+        <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: C.emeraldDark}}>@muhammadariqhaekal</div>
+      </Rise>
+    </Frame>
+  );
+};

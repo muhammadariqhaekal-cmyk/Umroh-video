@@ -12,9 +12,10 @@ export const SCENE_STARTS = {
   meet: 22.5,
   hotel: 32.85,
   calm: 40.4,
+  plan: 45.0,
 } as const;
 
-export const END_SECONDS = 47.6;
+export const END_SECONDS = 56.2;
 /** VO dipotong sebelum ajakan DM (penutup cukup di "fokus beribadah"). */
 export const VO_END_SECONDS = 44.9;
 export const TOTAL_FRAMES = Math.ceil(END_SECONDS * FPS);
@@ -32,3 +33,13 @@ export const layout = () => {
 
 /** detik absolut VO -> frame lokal di dalam adegan */
 export const at = (scene: SceneId, absSec: number) => Math.round((absSec - SCENE_STARTS[scene]) * FPS);
+
+/** VO penutup (file terpisah): "Kamu sudah punya rencana umroh? Yuk, petakan ..." */
+export const PLAN_VO_FILE = 'audio/haram-vo-penutup.mp3';
+export const PLAN_START = 45.2;
+/** frame lokal adegan plan untuk kata kunci VO penutup */
+export const PLAN_AT = {
+  petakan: Math.round((PLAN_START - 45.0 + 2.0) * FPS),
+  konsultasi: Math.round((PLAN_START - 45.0 + 5.44) * FPS),
+  link: Math.round((PLAN_START - 45.0 + 6.56) * FPS),
+};
